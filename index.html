@@ -1,0 +1,1555 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>فاکتور فروش تیرچه</title>
+
+  <!-- متاتگ‌های PWA برای نصب به عنوان شورتکات تمام‌صفحه روی گوشی -->
+  <meta name="theme-color" content="#121870" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="فاکتور تیرچه" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23121870'/%3E%3Crect x='22' y='20' width='84' height='88' rx='10' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3Cline x1='38' y1='42' x2='90' y2='42' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='38' y1='64' x2='90' y2='64' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='38' y1='86' x2='70' y2='86' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23121870'/%3E%3Crect x='22' y='20' width='84' height='88' rx='10' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3Cline x1='38' y1='42' x2='90' y2='42' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='38' y1='64' x2='90' y2='64' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='38' y1='86' x2='70' y2='86' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2canvas برای تبدیل فاکتور به عکس باکیفیت -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #121870;
+      --navy-soft: #eef0ff;
+      --navy-hover: #f6f7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #eef1f7;
+      color: var(--navy);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ظاهر برگه فاکتور رسمی */
+    .invoice-paper {
+      background: #ffffff;
+      border: 2.5px solid var(--navy);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(18, 24, 112, 0.08);
+      overflow: hidden;
+    }
+
+    .header-line-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--navy);
+      font-weight: 800;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    .header-line-input:focus {
+      background-color: #eef0ff;
+    }
+
+    /* جدول کلاسیک فاکتور */
+    .invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+      border: 1.5px solid var(--navy);
+      padding: 6px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .invoice-table th {
+      background-color: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .invoice-table tbody tr:hover {
+      background-color: var(--navy-hover);
+    }
+
+    .cell-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: center;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 4px 2px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .cell-input:focus {
+      background-color: #e6e9ff;
+    }
+
+    /* ورودی هوشمند متراژ تیرچه */
+    .joist-num-input {
+      width: 34px;
+      background-color: #f3f5ff;
+      border: 1px solid rgba(18, 24, 112, 0.25);
+      border-radius: 6px;
+      text-align: center;
+      color: var(--navy);
+      font-weight: 800;
+      padding: 2px 1px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .joist-num-input:focus {
+      background-color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(18, 24, 112, 0.18);
+    }
+
+    @media (min-width: 640px) {
+      .joist-num-input {
+        width: 44px;
+        padding: 3px 2px;
+      }
+    }
+
+    /* اسکرول افقی نرم برای گوشی‌های کوچک */
+    .table-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* انیمیشن Toast */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim {
+      animation: toastIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- نوار ابزار بالای صفحه (خارج از برگه فاکتور) -->
+  <header class="sticky top-0 z-30 bg-[#121870] text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center font-black text-base">ف</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight">فاکتور فروش تیرچه</h1>
+          <p class="text-[11px] text-indigo-200 leading-tight">ثبت سریع متری و خروجی عکس گالری</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnToggleType" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+          نوع: فروش
+        </button>
+        <button id="btnNewInvoice" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition flex items-center gap-1">
+          <span>+ جدید</span>
+        </button>
+        <button id="btnOpenArchive" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition flex items-center gap-1">
+          <span>بایگانی</span>
+          <span id="archiveCountBadge" class="bg-white text-[#121870] text-[10px] font-black px-1.5 py-0.2 rounded-full">۰</span>
+        </button>
+        <button id="btnOpenSettings" type="button" title="تنظیمات کارگاه"
+          class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-2.5 sm:px-4 pt-3 space-y-3">
+
+    <!-- نوار کمکی ورود سریع (خارج از عکس خروجی) -->
+    <section class="bg-white rounded-2xl border border-indigo-100 shadow-sm p-2.5 sm:p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="basePriceInput" class="text-xs font-extrabold text-[#121870] whitespace-nowrap">
+          قیمت پایه هر متر (<span class="currency-label">ریال</span>):
+        </label>
+        <div class="flex-1 min-w-[140px] flex items-center gap-1.5">
+          <input id="basePriceInput" type="text" inputmode="numeric" dir="ltr"
+            class="w-full rounded-xl border border-indigo-200 bg-indigo-50/40 px-3 py-1.5 text-sm font-extrabold text-[#121870] text-center outline-none focus:border-[#121870] focus:bg-white"
+            placeholder="مثلاً: ۵,۷۵۰,۰۰۰" />
+          <button id="btnApplyBasePrice" type="button"
+            class="px-3 py-1.5 rounded-xl bg-[#121870] text-white text-xs font-bold whitespace-nowrap hover:bg-indigo-900 transition">
+            اعمال به همه تیرچه‌ها
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btnAddThreeZeros" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#121870] border border-indigo-200 text-xs font-extrabold transition">
+          +۰۰۰ روی قیمت
+        </button>
+        <button id="btnCopyPrevPrice" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#121870] border border-indigo-200 text-xs font-extrabold transition">
+          کپی فی ردیف بالا
+        </button>
+        <button id="btnAddTransport" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold transition">
+          + هزینه حمل
+        </button>
+        <button id="btnAddLoading" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold transition">
+          + بارگیری و تخلیه
+        </button>
+      </div>
+    </section>
+
+    <!-- برگه اصلی فاکتور رسمی سرمه‌ای -->
+    <section id="invoicePaper" class="invoice-paper">
+
+      <!-- سربرگ فاکتور -->
+      <div class="px-3 sm:px-6 pt-4 pb-3 space-y-3">
+
+        <!-- مشخصات اختیاری کارگاه (فقط در صورت ثبت در تنظیمات نمایش داده می‌شود) -->
+        <div id="workshopHeaderBar" class="hidden text-center pb-2 border-b border-dashed border-[#121870]/30">
+          <div id="workshopNameDisplay" class="text-sm sm:text-base font-black text-[#121870]"></div>
+          <div id="workshopPhoneDisplay" class="text-xs font-bold text-[#121870]/80 mt-0.5"></div>
+          <div id="workshopAddressDisplay" class="text-[11px] font-semibold text-[#121870]/75 mt-0.5"></div>
+        </div>
+
+        <!-- عنوان فاکتور با دو خط افقی طرفین -->
+        <div class="flex items-center justify-center gap-3 sm:gap-5">
+          <div class="flex-1 h-[2px] bg-[#121870] rounded-full"></div>
+          <h2 id="invoiceTitleHeading" class="text-xl sm:text-3xl font-black text-[#121870] tracking-tight whitespace-nowrap">
+            فاکتور فروش
+          </h2>
+          <div class="flex-1 h-[2px] bg-[#121870] rounded-full"></div>
+        </div>
+
+        <!-- ردیف مشخصات مشتری (راست) و شماره/تاریخ (چپ) -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
+
+          <!-- راست: نام مشتری -->
+          <div class="flex-1 sm:max-w-[58%] flex items-center gap-2 border-b-[1.8px] border-[#121870] pb-1">
+            <label for="customerNameInput" id="customerLabelText" class="text-xs sm:text-sm font-extrabold text-[#121870] whitespace-nowrap">
+              مشتری محترم:
+            </label>
+            <input id="customerNameInput" type="text"
+              class="header-line-input flex-1 text-sm sm:text-base text-right"
+              placeholder="نام خریدار را وارد کنید..." />
+          </div>
+
+          <!-- چپ: شماره فاکتور و تاریخ -->
+          <div class="w-full sm:w-52 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 border-b-[1.8px] border-[#121870] pb-0.5">
+              <label for="invoiceNumberInput" class="text-xs sm:text-sm font-extrabold text-[#121870] whitespace-nowrap">شماره فاکتور:</label>
+              <input id="invoiceNumberInput" type="text" inputmode="numeric"
+                class="header-line-input w-24 text-left text-sm sm:text-base"
+                placeholder="۱" />
+            </div>
+            <div class="flex items-center justify-between gap-1.5 border-b-[1.8px] border-[#121870] pb-0.5">
+              <label for="invoiceDateInput" class="text-xs sm:text-sm font-extrabold text-[#121870] whitespace-nowrap">تاریخ:</label>
+              <div class="flex items-center gap-1">
+                <input id="invoiceDateInput" type="text"
+                  class="header-line-input w-24 text-left text-sm sm:text-base"
+                  placeholder="تاریخ امروز" />
+                <button id="btnResetTodayDate" type="button" title="تنظیم روی تاریخ امروز"
+                  class="p-1 rounded-md text-[#121870]/70 hover:text-[#121870] hover:bg-indigo-50 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- جدول ۶ ستونه کلاسیک فاکتور -->
+      <div class="table-scroll-wrap">
+        <table class="invoice-table min-w-[600px]">
+          <thead>
+            <tr class="text-xs sm:text-sm">
+              <th class="w-[7%]">ردیف</th>
+              <th class="w-[31%]">نام کالا</th>
+              <th class="w-[11%]">تعداد</th>
+              <th class="w-[12%]">واحد</th>
+              <th class="w-[18%]">بهای واحد (<span class="currency-label">ریال</span>)</th>
+              <th class="w-[21%]">مبلغ کل (<span class="currency-label">ریال</span>)</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceTableBody" class="text-xs sm:text-sm">
+            <!-- ردیف‌ها با جاوااسکریپت ساخته می‌شوند -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ردیف جمع کل -->
+      <div class="grid grid-cols-12 border-t-[1.5px] border-[#121870] text-sm sm:text-lg font-black text-[#121870]">
+        <div class="col-span-7 sm:col-span-7 px-3 sm:px-5 py-2.5 flex items-center justify-start border-l-[1.5px] border-[#121870]">
+          <span id="grandTotalLabel">جمع کل فاکتور فروش:</span>
+        </div>
+        <div class="col-span-5 sm:col-span-5 px-3 sm:px-5 py-2.5 flex items-center justify-center gap-1.5 bg-[#f7f8ff]">
+          <span id="grandTotalValue" dir="ltr">۰</span>
+          <span class="text-xs sm:text-base font-extrabold">(<span class="currency-label">ریال</span>)</span>
+        </div>
+      </div>
+
+      <!-- ردیف مبلغ به حروف -->
+      <div class="border-t-[1.5px] border-[#121870] px-3 sm:px-5 py-2.5 text-xs sm:text-base font-bold text-[#121870] leading-relaxed">
+        <span class="font-extrabold">مبلغ به حروف: </span>
+        <span id="grandTotalWords"></span>
+      </div>
+
+      <!-- ردیف توضیحات -->
+      <div class="border-t-[1.5px] border-[#121870] px-3 sm:px-5 py-2.5">
+        <label for="notesInput" class="block text-xs sm:text-sm font-extrabold text-[#121870] mb-1">توضیحات:</label>
+        <textarea id="notesInput" rows="2"
+          class="w-full bg-transparent outline-none resize-none text-xs sm:text-sm font-bold text-[#121870] placeholder:text-[#121870]/35"
+          placeholder="توضیحات تکمیلی فاکتور (اختیاری)..."></textarea>
+      </div>
+
+      <!-- ردیف مهر و امضا -->
+      <div class="border-t-[1.5px] border-[#121870] grid grid-cols-2 text-center pt-3 pb-12 sm:pb-16 text-xs sm:text-base font-extrabold text-[#121870]">
+        <div>مهر و امضای خریدار</div>
+        <div>مهر و امضای فروشنده</div>
+      </div>
+
+    </section>
+
+    <!-- نوار آمار لحظه‌ای برای فروشنده (خارج از عکس خروجی) -->
+    <section class="bg-white rounded-2xl border border-indigo-100 shadow-sm px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-[#121870]">
+      <div class="flex items-center gap-4">
+        <span>تعداد کل تیرچه: <span id="statTotalJoistCount" class="text-indigo-700 font-black">۰</span> عدد</span>
+        <span>جمع کل متراژ: <span id="statTotalMeterage" class="text-indigo-700 font-black">۰</span> متر</span>
+      </div>
+      <span class="text-[11px] font-semibold text-slate-500">فقط برای شما (در عکس فاکتور چاپ نمی‌شود)</span>
+    </section>
+
+    <!-- دکمه اصلی ثبت و ذخیره عکس فاکتور -->
+    <div class="pt-1">
+      <button id="btnSaveAndExport" type="button"
+        class="w-full py-3.5 rounded-2xl bg-[#121870] hover:bg-indigo-900 active:scale-[0.99] text-white font-black text-base sm:text-lg shadow-lg shadow-indigo-900/20 transition flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>ثبت و ذخیره عکس فاکتور</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ناحیه مخفی برای رندر عکس باکیفیت ۹۰۰ پیکسل -->
+  <div id="exportStage" style="position: fixed; left: -99999px; top: 0; width: 900px; background: #ffffff; z-index: -1;"></div>
+
+  <!-- مودال پیش‌نمایش و دانلود عکس فاکتور -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-black text-base text-[#121870]">پیش‌نمایش عکس فاکتور</h3>
+        <button id="btnCloseExportModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <div class="p-3 overflow-y-auto bg-slate-100 flex-1 flex items-center justify-center">
+        <img id="exportPreviewImg" alt="پیش‌نمایش فاکتور" class="w-full h-auto rounded-lg shadow border border-slate-200" />
+      </div>
+      <div class="p-3 border-t border-slate-200 grid grid-cols-2 gap-2">
+        <button id="btnDownloadImage" type="button"
+          class="py-2.5 rounded-xl bg-[#121870] hover:bg-indigo-900 text-white font-extrabold text-sm transition">
+          ذخیره در گالری (دانلود)
+        </button>
+        <button id="btnShareImage" type="button"
+          class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+          اشتراک‌گذاری
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال بایگانی فاکتورها -->
+  <div id="archiveModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-black text-base text-[#121870]">بایگانی فاکتورهای ثبت‌شده</h3>
+        <button id="btnCloseArchiveModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <div class="p-3 border-b border-slate-100">
+        <input id="archiveSearchInput" type="text"
+          class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-[#121870] outline-none focus:border-[#121870]"
+          placeholder="جستجو بر اساس نام مشتری، شماره یا تاریخ..." />
+      </div>
+      <div id="archiveListContainer" class="p-3 overflow-y-auto flex-1 space-y-2">
+        <!-- لیست فاکتورها -->
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تنظیمات کارگاه -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-black text-base text-[#121870]">تنظیمات کارگاه و فاکتور</h3>
+        <button id="btnCloseSettingsModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3">
+        <div>
+          <label for="setWorkshopName" class="block text-xs font-extrabold text-[#121870] mb-1">نام کارگاه / فروشگاه (اختیاری)</label>
+          <input id="setWorkshopName" type="text"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-[#121870] outline-none focus:border-[#121870]"
+            placeholder="مثلاً: کارگاه تیرچه‌سازی ..." />
+        </div>
+        <div>
+          <label for="setWorkshopPhone" class="block text-xs font-extrabold text-[#121870] mb-1">شماره تماس کارگاه (اختیاری)</label>
+          <input id="setWorkshopPhone" type="text" inputmode="tel"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-[#121870] outline-none focus:border-[#121870]"
+            placeholder="مثلاً: ۰۹۱۱۱۲۳۴۵۶۷" />
+        </div>
+        <div>
+          <label for="setWorkshopAddress" class="block text-xs font-extrabold text-[#121870] mb-1">آدرس کارگاه (اختیاری)</label>
+          <input id="setWorkshopAddress" type="text"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-[#121870] outline-none focus:border-[#121870]"
+            placeholder="مثلاً: رشت، جاده..." />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-[#121870] mb-1.5">واحد پول فاکتور</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="setCurrRial" type="button" class="py-2 rounded-xl border text-sm font-extrabold transition">ریال</button>
+            <button id="setCurrToman" type="button" class="py-2 rounded-xl border text-sm font-extrabold transition">تومان</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <label for="setAutoNumber" class="text-xs font-extrabold text-[#121870]">شماره‌گذاری خودکار افزایشی</label>
+          <input id="setAutoNumber" type="checkbox" class="w-5 h-5 accent-[#121870] cursor-pointer" />
+        </div>
+        <div>
+          <label for="setNextNumber" class="block text-xs font-extrabold text-[#121870] mb-1">شروع شماره فاکتور بعدی از:</label>
+          <input id="setNextNumber" type="text" inputmode="numeric"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-[#121870] outline-none focus:border-[#121870]"
+            placeholder="مثلاً: ۱" />
+        </div>
+        <button id="btnSaveSettings" type="button"
+          class="w-full py-2.5 rounded-xl bg-[#121870] hover:bg-indigo-900 text-white font-extrabold text-sm transition mt-2">
+          ذخیره تنظیمات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast پیام‌های سریع -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#121870] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // تنظیمات ذخیره‌سازی و وضعیت برنامه
+    // =========================================================================
+    const STORAGE_KEYS = {
+      ARCHIVE: 'tircheh_invoices_v3',
+      SETTINGS: 'tircheh_settings_v3',
+      LAST_NUMBER: 'tircheh_last_num_v3',
+    };
+
+    const INITIAL_ROW_COUNT = 6;
+
+    const state = {
+      currentId: null,
+      activeRowId: null,
+      invoiceType: 'sale', // 'sale' | 'presale'
+      invoiceNumber: '۱',
+      invoiceDate: '',
+      customerName: '',
+      notes: '',
+      basePrice: '',
+      settings: {
+        workshopName: '',
+        workshopPhone: '',
+        workshopAddress: '',
+        currency: 'rial', // 'rial' | 'toman'
+        autoNumber: true,
+      },
+      rows: [],
+      lastExportDataUrl: null,
+      lastExportFilename: 'factor.png',
+    };
+
+    let tempSettingsCurrency = 'rial';
+    let rowIdCounter = 1;
+    let toastTimer = null;
+
+    // =========================================================================
+    // توابع کمکی اعداد، تاریخ شمسی و تبدیل عدد به حروف فارسی
+    // =========================================================================
+    const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toPersianDigits(input) {
+      if (input === null || input === undefined) return '';
+      return String(input).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
+    }
+
+    function toEnglishDigits(input) {
+      if (input === null || input === undefined) return '';
+      return String(input)
+        .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    }
+
+    function parseNumber(val) {
+      const cleaned = toEnglishDigits(val || '')
+        .replace(/[٬,،\s]/g, '')
+        .replace(/[/٫]/g, '.');
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function formatMoney(num) {
+      const rounded = Math.round(Number(num) || 0);
+      return toPersianDigits(rounded.toLocaleString('en-US'));
+    }
+
+    function formatPriceInput(raw) {
+      const digitsOnly = toEnglishDigits(raw || '').replace(/[^0-9]/g, '');
+      if (!digitsOnly) return '';
+      return toPersianDigits(Number(digitsOnly).toLocaleString('en-US'));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayJalali() {
+      try {
+        const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(new Date());
+        const y = parts.find((p) => p.type === 'year')?.value || '';
+        const m = parts.find((p) => p.type === 'month')?.value || '';
+        const d = parts.find((p) => p.type === 'day')?.value || '';
+        if (y && m && d) return `${y}/${m}/${d}`;
+      } catch (e) {}
+      return toPersianDigits(new Date().toLocaleDateString('fa-IR'));
+    }
+
+    // تبدیل عدد صحیح به حروف فارسی
+    function numberToPersianWords(num) {
+      num = Math.round(Number(num) || 0);
+      if (num === 0) return 'صفر';
+      if (num < 0) return 'منفی ' + numberToPersianWords(Math.abs(num));
+
+      const ones = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+      const teens = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+      const tens = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+      const hundreds = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+      const scales = ['', 'هزار', 'میلیون', 'میلیارد', 'تریلیون'];
+
+      function threeDigitsToWords(n) {
+        const parts = [];
+        const h = Math.floor(n / 100);
+        const rem = n % 100;
+        if (h > 0) parts.push(hundreds[h]);
+        if (rem >= 10 && rem < 20) {
+          parts.push(teens[rem - 10]);
+        } else {
+          const t = Math.floor(rem / 10);
+          const o = rem % 10;
+          if (t > 0) parts.push(tens[t]);
+          if (o > 0) parts.push(ones[o]);
+        }
+        return parts.join(' و ');
+      }
+
+      const chunks = [];
+      let scaleIdx = 0;
+      while (num > 0) {
+        const chunk = num % 1000;
+        if (chunk > 0) {
+          const words = threeDigitsToWords(chunk);
+          chunks.unshift(scales[scaleIdx] ? `${words} ${scales[scaleIdx]}` : words);
+        }
+        num = Math.floor(num / 1000);
+        scaleIdx++;
+      }
+      return chunks.join(' و ');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden', 'toast-anim');
+      void box.offsetWidth;
+      box.classList.add('toast-anim');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2400);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // =========================================================================
+    // مدیریت ردیف‌ها و محاسبات
+    // =========================================================================
+    function createEmptyRow(mode = 'tircheh') {
+      return {
+        id: rowIdCounter++,
+        mode, // 'tircheh' | 'custom'
+        meter: '',
+        cm: '',
+        customName: '',
+        qty: '',
+        unit: '',
+        price: '',
+      };
+    }
+
+    function buildJoistUnitString(meter, cm) {
+      const m = toPersianDigits((meter || '').trim());
+      const c = toPersianDigits((cm || '').trim());
+      if (!m && !c) return '';
+      if (m && !c) return m;
+      if (!m && c) return `۰/${c}`;
+      return `${m}/${c}`;
+    }
+
+    function getRowDisplayName(row) {
+      if (row.mode === 'tircheh') {
+        const unitStr = buildJoistUnitString(row.meter, row.cm);
+        return unitStr ? `تیرچه ${unitStr}` : '';
+      }
+      return (row.customName || '').trim();
+    }
+
+    function isRowFilled(row) {
+      const hasName = getRowDisplayName(row) !== '';
+      const hasQty = parseNumber(row.qty) > 0;
+      const hasPrice = parseNumber(row.price) > 0;
+      return hasName || hasQty || hasPrice;
+    }
+
+    function computeRowTotal(row) {
+      const qty = parseNumber(row.qty);
+      const price = parseNumber(row.price);
+      if (qty <= 0 || price <= 0) return 0;
+
+      let unitVal = parseNumber(row.unit);
+      if (row.mode === 'custom' && (row.unit || '').trim() === '') {
+        unitVal = 1;
+      } else if (unitVal <= 0) {
+        unitVal = row.mode === 'custom' ? 1 : 0;
+      }
+      return Math.round(qty * unitVal * price);
+    }
+
+    function computeGrandTotal() {
+      return state.rows.reduce((sum, row) => sum + computeRowTotal(row), 0);
+    }
+
+    function getCurrencyLabel() {
+      return state.settings.currency === 'toman' ? 'تومان' : 'ریال';
+    }
+
+    function updateTotalsUI() {
+      const total = computeGrandTotal();
+      const curr = getCurrencyLabel();
+      document.getElementById('grandTotalValue').textContent = formatMoney(total);
+      document.getElementById('grandTotalWords').textContent =
+        total > 0 ? `${numberToPersianWords(total)} ${curr}` : '';
+
+      // محاسبه آمار لحظه‌ای برای فروشنده (فقط تیرچه‌ها)
+      let totalJoistCount = 0;
+      let totalMeterage = 0;
+      state.rows.forEach((row) => {
+        if (row.mode === 'tircheh') {
+          const qty = parseNumber(row.qty);
+          const unit = parseNumber(row.unit);
+          if (qty > 0) totalJoistCount += qty;
+          if (qty > 0 && unit > 0) totalMeterage += qty * unit;
+        }
+      });
+
+      document.getElementById('statTotalJoistCount').textContent = toPersianDigits(totalJoistCount);
+      const meterageStr = totalMeterage > 0 ? Number(totalMeterage.toFixed(2)).toString().replace('.', '/') : '0';
+      document.getElementById('statTotalMeterage').textContent = toPersianDigits(meterageStr);
+    }
+
+    function ensureTrailingEmptyRow(editedIndex) {
+      if (editedIndex === state.rows.length - 1) {
+        state.rows.push(createEmptyRow('tircheh'));
+        appendRowToDOM(state.rows[state.rows.length - 1], state.rows.length - 1);
+      }
+    }
+
+    // =========================================================================
+    // رندر جدول و رویدادهای ورودی سریع
+    // =========================================================================
+    function createRowElement(row, index) {
+      const tr = document.createElement('tr');
+      tr.dataset.rowId = row.id;
+
+      const rowTotal = computeRowTotal(row);
+      const isTircheh = row.mode === 'tircheh';
+
+      tr.innerHTML = `
+        <td class="font-extrabold text-[#121870] relative group">
+          <span>${toPersianDigits(index + 1)}</span>
+          <button type="button" class="btn-del-row opacity-40 hover:opacity-100 text-rose-600 text-[11px] font-black absolute left-0.5 top-0.5 px-1" title="حذف ردیف">×</button>
+        </td>
+        <td class="px-1">
+          <div class="flex items-center justify-between gap-1">
+            ${
+              isTircheh
+                ? `
+                  <div class="flex items-center justify-center gap-1 flex-1">
+                    <span class="font-extrabold text-[#121870] text-xs sm:text-sm whitespace-nowrap">تیرچه</span>
+                    <input type="text" inputmode="numeric" dir="ltr" class="joist-num-input input-meter" value="${escapeHtml(row.meter)}" placeholder="متر" />
+                    <span class="font-black text-[#121870] text-sm">/</span>
+                    <input type="text" inputmode="numeric" dir="ltr" class="joist-num-input input-cm" value="${escapeHtml(row.cm)}" placeholder="سانت" />
+                  </div>
+                `
+                : `
+                  <input type="text" class="cell-input input-custom-name text-right px-1.5" value="${escapeHtml(row.customName)}" placeholder="شرح کالا یا خدمات..." />
+                `
+            }
+            <button type="button" class="btn-toggle-mode shrink-0 p-1 rounded-md text-[10px] font-bold bg-indigo-50 text-[#121870] hover:bg-indigo-100" title="${isTircheh ? 'تغییر به متن آزاد' : 'تغییر به حالت تیرچه'}">
+              ${isTircheh ? 'متن' : 'تیرچه'}
+            </button>
+          </div>
+        </td>
+        <td>
+          <input type="text" inputmode="decimal" dir="ltr" class="cell-input input-qty" value="${escapeHtml(row.qty)}" placeholder="" />
+        </td>
+        <td>
+          <input type="text" inputmode="decimal" dir="ltr" class="cell-input input-unit" value="${escapeHtml(row.unit)}" placeholder="" />
+        </td>
+        <td>
+          <input type="text" inputmode="numeric" dir="ltr" class="cell-input input-price" value="${escapeHtml(row.price)}" placeholder="" />
+        </td>
+        <td class="font-extrabold text-[#121870] bg-[#fafbff]">
+          <span class="row-total-span" dir="ltr">${rowTotal > 0 ? formatMoney(rowTotal) : ''}</span>
+        </td>
+      `;
+
+      attachRowEvents(tr, row);
+      return tr;
+    }
+
+    function appendRowToDOM(row, index) {
+      const tbody = document.getElementById('invoiceTableBody');
+      tbody.appendChild(createRowElement(row, index));
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('invoiceTableBody');
+      tbody.innerHTML = '';
+      state.rows.forEach((row, idx) => {
+        tbody.appendChild(createRowElement(row, idx));
+      });
+      updateTotalsUI();
+    }
+
+    function updateSingleRowTotalDOM(tr, row) {
+      const span = tr.querySelector('.row-total-span');
+      const total = computeRowTotal(row);
+      span.textContent = total > 0 ? formatMoney(total) : '';
+      updateTotalsUI();
+    }
+
+    function attachRowEvents(tr, row) {
+      const getRowIndex = () => state.rows.findIndex((r) => r.id === row.id);
+
+      const markActive = () => {
+        state.activeRowId = row.id;
+      };
+
+      const meterInput = tr.querySelector('.input-meter');
+      const cmInput = tr.querySelector('.input-cm');
+      const customNameInput = tr.querySelector('.input-custom-name');
+      const qtyInput = tr.querySelector('.input-qty');
+      const unitInput = tr.querySelector('.input-unit');
+      const priceInput = tr.querySelector('.input-price');
+
+      // همگام‌سازی متراژ تیرچه با ستون واحد و قیمت پایه
+      const syncJoistFields = () => {
+        row.unit = buildJoistUnitString(row.meter, row.cm);
+        unitInput.value = row.unit;
+        if (state.basePrice && !row.price && (row.meter || row.cm)) {
+          row.price = state.basePrice;
+          priceInput.value = row.price;
+        }
+        updateSingleRowTotalDOM(tr, row);
+        ensureTrailingEmptyRow(getRowIndex());
+      };
+
+      if (meterInput && cmInput) {
+        meterInput.addEventListener('focus', markActive);
+        cmInput.addEventListener('focus', markActive);
+
+        meterInput.addEventListener('keydown', (e) => {
+          if (e.key === '/' || e.key === '.' || e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            cmInput.focus();
+            cmInput.select();
+          }
+        });
+
+        meterInput.addEventListener('input', (e) => {
+          const val = toEnglishDigits(e.target.value);
+          // اگر کاربر اسلش یا نقطه را یکجا تایپ کرد
+          if (/[/.]/.test(val)) {
+            const parts = val.split(/[/.]/);
+            row.meter = toPersianDigits((parts[0] || '').replace(/[^0-9]/g, ''));
+            row.cm = toPersianDigits((parts[1] || '').replace(/[^0-9]/g, '').slice(0, 2));
+            meterInput.value = row.meter;
+            cmInput.value = row.cm;
+            cmInput.focus();
+          } else {
+            row.meter = toPersianDigits(val.replace(/[^0-9]/g, ''));
+            meterInput.value = row.meter;
+          }
+          syncJoistFields();
+        });
+
+        cmInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            qtyInput.focus();
+            qtyInput.select();
+          } else if (e.key === 'Backspace' && cmInput.value === '') {
+            meterInput.focus();
+          }
+        });
+
+        cmInput.addEventListener('input', (e) => {
+          const digits = toEnglishDigits(e.target.value).replace(/[^0-9]/g, '').slice(0, 2);
+          row.cm = toPersianDigits(digits);
+          cmInput.value = row.cm;
+          syncJoistFields();
+        });
+      }
+
+      if (customNameInput) {
+        customNameInput.addEventListener('focus', markActive);
+        customNameInput.addEventListener('input', (e) => {
+          row.customName = e.target.value;
+          ensureTrailingEmptyRow(getRowIndex());
+        });
+        customNameInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            qtyInput.focus();
+          }
+        });
+      }
+
+      qtyInput.addEventListener('focus', markActive);
+      qtyInput.addEventListener('input', (e) => {
+        const cleaned = toEnglishDigits(e.target.value).replace(/[^0-9./]/g, '');
+        row.qty = toPersianDigits(cleaned);
+        qtyInput.value = row.qty;
+        if (row.mode === 'tircheh' && state.basePrice && !row.price && parseNumber(row.qty) > 0) {
+          row.price = state.basePrice;
+          priceInput.value = row.price;
+        }
+        updateSingleRowTotalDOM(tr, row);
+        ensureTrailingEmptyRow(getRowIndex());
+      });
+      qtyInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (row.mode === 'tircheh' && unitInput.value.trim() !== '') {
+            priceInput.focus();
+          } else {
+            unitInput.focus();
+          }
+        }
+      });
+
+      unitInput.addEventListener('focus', markActive);
+      unitInput.addEventListener('input', (e) => {
+        const cleaned = toEnglishDigits(e.target.value).replace(/[^0-9./]/g, '');
+        row.unit = toPersianDigits(cleaned);
+        unitInput.value = row.unit;
+        updateSingleRowTotalDOM(tr, row);
+        ensureTrailingEmptyRow(getRowIndex());
+      });
+      unitInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          priceInput.focus();
+        }
+      });
+
+      priceInput.addEventListener('focus', markActive);
+      priceInput.addEventListener('input', (e) => {
+        row.price = formatPriceInput(e.target.value);
+        priceInput.value = row.price;
+        updateSingleRowTotalDOM(tr, row);
+        ensureTrailingEmptyRow(getRowIndex());
+      });
+      priceInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const idx = getRowIndex();
+          ensureTrailingEmptyRow(idx);
+          const nextTr = tr.nextElementSibling;
+          if (nextTr) {
+            const nextFocus = nextTr.querySelector('.input-meter, .input-custom-name');
+            if (nextFocus) nextFocus.focus();
+          }
+        }
+      });
+
+      // تغییر حالت ردیف (تیرچه / متن آزاد)
+      tr.querySelector('.btn-toggle-mode').addEventListener('click', () => {
+        row.mode = row.mode === 'tircheh' ? 'custom' : 'tircheh';
+        renderTable();
+      });
+
+      // حذف ردیف
+      tr.querySelector('.btn-del-row').addEventListener('click', () => {
+        if (state.rows.length <= 1) {
+          state.rows[0] = createEmptyRow('tircheh');
+        } else {
+          state.rows = state.rows.filter((r) => r.id !== row.id);
+        }
+        renderTable();
+      });
+    }
+
+    // =========================================================================
+    // تنظیمات، شماره‌گذاری و بایگانی (localStorage)
+    // =========================================================================
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.settings = { ...state.settings, ...parsed };
+        }
+      } catch (e) {}
+      applySettingsToUI();
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+      } catch (e) {}
+      applySettingsToUI();
+    }
+
+    function applySettingsToUI() {
+      const bar = document.getElementById('workshopHeaderBar');
+      const nameEl = document.getElementById('workshopNameDisplay');
+      const phoneEl = document.getElementById('workshopPhoneDisplay');
+      const addrEl = document.getElementById('workshopAddressDisplay');
+
+      const hasName = (state.settings.workshopName || '').trim() !== '';
+      const hasPhone = (state.settings.workshopPhone || '').trim() !== '';
+      const hasAddr = (state.settings.workshopAddress || '').trim() !== '';
+
+      if (hasName || hasPhone || hasAddr) {
+        bar.classList.remove('hidden');
+        nameEl.textContent = toPersianDigits(state.settings.workshopName.trim());
+        phoneEl.textContent = hasPhone ? `تلفن: ${toPersianDigits(state.settings.workshopPhone.trim())}` : '';
+        addrEl.textContent = hasAddr ? toPersianDigits(state.settings.workshopAddress.trim()) : '';
+      } else {
+        bar.classList.add('hidden');
+      }
+
+      updateTypeAndCurrencyUI();
+    }
+
+    function updateTypeAndCurrencyUI() {
+      const isSale = state.invoiceType === 'sale';
+      document.getElementById('btnToggleType').textContent = isSale ? 'نوع: فروش' : 'نوع: پیش‌فروش';
+      document.getElementById('invoiceTitleHeading').textContent = isSale ? 'فاکتور فروش' : 'فاکتور پیش‌فروش';
+      document.getElementById('grandTotalLabel').textContent = isSale ? 'جمع کل فاکتور فروش:' : 'جمع کل فاکتور پیش‌فروش:';
+
+      const curr = getCurrencyLabel();
+      document.querySelectorAll('.currency-label').forEach((el) => {
+        el.textContent = curr;
+      });
+      updateTotalsUI();
+    }
+
+    function getNextInvoiceNumber() {
+      if (!state.settings.autoNumber) return '';
+      try {
+        const last = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_NUMBER), 10);
+        if (Number.isFinite(last) && last > 0) return toPersianDigits(last + 1);
+      } catch (e) {}
+      return toPersianDigits(1);
+    }
+
+    function getArchiveList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ARCHIVE);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveArchiveList(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ARCHIVE, JSON.stringify(list));
+      } catch (e) {}
+      updateArchiveBadge();
+    }
+
+    function updateArchiveBadge() {
+      const count = getArchiveList().length;
+      document.getElementById('archiveCountBadge').textContent = toPersianDigits(count);
+    }
+
+    function saveCurrentInvoiceToArchive() {
+      const filledRows = state.rows.filter(isRowFilled);
+      const list = getArchiveList();
+      const record = {
+        id: state.currentId || Date.now(),
+        invoiceType: state.invoiceType,
+        invoiceNumber: state.invoiceNumber,
+        invoiceDate: state.invoiceDate,
+        customerName: state.customerName,
+        notes: state.notes,
+        rows: filledRows,
+        grandTotal: computeGrandTotal(),
+        currency: state.settings.currency,
+        savedAt: new Date().toISOString(),
+      };
+
+      const existingIdx = list.findIndex((item) => item.id === record.id);
+      if (existingIdx >= 0) {
+        list[existingIdx] = record;
+      } else {
+        list.unshift(record);
+      }
+      state.currentId = record.id;
+      saveArchiveList(list);
+
+      // ذخیره آخرین شماره فاکتور برای افزایش خودکار
+      const numInt = parseInt(toEnglishDigits(state.invoiceNumber), 10);
+      if (Number.isFinite(numInt) && numInt > 0) {
+        try {
+          const prevLast = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_NUMBER), 10) || 0;
+          if (numInt > prevLast) {
+            localStorage.setItem(STORAGE_KEYS.LAST_NUMBER, String(numInt));
+          }
+        } catch (e) {}
+      }
+    }
+
+    function renderArchiveList(filterQuery = '') {
+      const container = document.getElementById('archiveListContainer');
+      const list = getArchiveList();
+      const q = toEnglishDigits(filterQuery.trim().toLowerCase());
+
+      const filtered = list.filter((item) => {
+        if (!q) return true;
+        const hay = toEnglishDigits(
+          `${item.customerName || ''} ${item.invoiceNumber || ''} ${item.invoiceDate || ''}`.toLowerCase()
+        );
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm font-bold text-slate-400">هیچ فاکتوری یافت نشد.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((item) => {
+          const curr = item.currency === 'toman' ? 'تومان' : 'ریال';
+          return `
+            <div class="rounded-xl border border-indigo-100 bg-indigo-50/30 p-3 flex items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="text-sm font-black text-[#121870]">
+                  ${escapeHtml(item.customerName || 'بدون نام مشتری')}
+                  <span class="text-xs font-bold text-indigo-600 mr-1">#${escapeHtml(toPersianDigits(item.invoiceNumber || '-'))}</span>
+                </div>
+                <div class="text-xs font-bold text-slate-500">
+                  تاریخ: ${escapeHtml(toPersianDigits(item.invoiceDate || '-'))} • جمع: ${formatMoney(item.grandTotal)} ${curr}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-load-id="${item.id}" class="btn-load-archive px-2.5 py-1.5 rounded-lg bg-[#121870] text-white text-xs font-bold">باز کردن</button>
+                <button type="button" data-del-id="${item.id}" class="btn-del-archive px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">حذف</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.btn-load-archive').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.loadId);
+          const item = list.find((x) => x.id === id);
+          if (!item) return;
+          state.currentId = item.id;
+          state.invoiceType = item.invoiceType || 'sale';
+          state.invoiceNumber = item.invoiceNumber || '';
+          state.invoiceDate = item.invoiceDate || getTodayJalali();
+          state.customerName = item.customerName || '';
+          state.notes = item.notes || '';
+          state.rows = (item.rows || []).map((r) => ({ ...r, id: rowIdCounter++ }));
+          while (state.rows.length < INITIAL_ROW_COUNT) {
+            state.rows.push(createEmptyRow('tircheh'));
+          }
+          syncHeaderInputs();
+          updateTypeAndCurrencyUI();
+          renderTable();
+          closeModal('archiveModal');
+          showToast('فاکتور از بایگانی بارگذاری شد');
+        });
+      });
+
+      container.querySelectorAll('.btn-del-archive').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.delId);
+          const updated = getArchiveList().filter((x) => x.id !== id);
+          saveArchiveList(updated);
+          renderArchiveList(document.getElementById('archiveSearchInput').value);
+          showToast('فاکتور از بایگانی حذف شد');
+        });
+      });
+    }
+
+    // =========================================================================
+    // تولید عکس خروجی رسمی و تمیز (عرض استاندارد ۹۰۰ پیکسل)
+    // =========================================================================
+    async function generateAndShowExport() {
+      const filledRows = state.rows.filter(isRowFilled);
+      if (filledRows.length === 0) {
+        showToast('حداقل یک ردیف در فاکتور وارد کنید');
+        return;
+      }
+
+      saveCurrentInvoiceToArchive();
+
+      const curr = getCurrencyLabel();
+      const isSale = state.invoiceType === 'sale';
+      const titleText = isSale ? 'فاکتور فروش' : 'فاکتور پیش‌فروش';
+      const totalLabel = isSale ? 'جمع کل فاکتور فروش:' : 'جمع کل فاکتور پیش‌فروش:';
+      const grandTotal = computeGrandTotal();
+
+      const workshopHtml =
+        (state.settings.workshopName || '').trim() ||
+        (state.settings.workshopPhone || '').trim() ||
+        (state.settings.workshopAddress || '').trim()
+          ? `
+            <div style="text-align: center; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1.5px dashed rgba(18,24,112,0.35);">
+              ${state.settings.workshopName.trim() ? `<div style="font-size: 21px; font-weight: 900; color: #121870;">${escapeHtml(toPersianDigits(state.settings.workshopName.trim()))}</div>` : ''}
+              ${state.settings.workshopPhone.trim() ? `<div style="font-size: 15px; font-weight: 700; color: #121870; margin-top: 2px;">تلفن: ${escapeHtml(toPersianDigits(state.settings.workshopPhone.trim()))}</div>` : ''}
+              ${(state.settings.workshopAddress || '').trim() ? `<div style="font-size: 14px; font-weight: 600; color: #121870; margin-top: 2px;">${escapeHtml(toPersianDigits(state.settings.workshopAddress.trim()))}</div>` : ''}
+            </div>
+          `
+          : '';
+
+      const rowsHtml = filledRows
+        .map((row, idx) => {
+          const name = getRowDisplayName(row);
+          const qty = toPersianDigits(row.qty || '');
+          const unit = toPersianDigits(row.unit || (row.mode === 'custom' ? '۱' : ''));
+          const price = row.price ? toPersianDigits(row.price) : '';
+          const total = computeRowTotal(row);
+          return `
+            <tr>
+              <td style="border: 1.8px solid #121870; padding: 10px 6px; text-align: center; font-weight: 800; font-size: 17px;">${toPersianDigits(idx + 1)}</td>
+              <td style="border: 1.8px solid #121870; padding: 10px 10px; text-align: center; font-weight: 800; font-size: 17px;">${escapeHtml(toPersianDigits(name))}</td>
+              <td style="border: 1.8px solid #121870; padding: 10px 6px; text-align: center; font-weight: 800; font-size: 17px;">${escapeHtml(qty)}</td>
+              <td style="border: 1.8px solid #121870; padding: 10px 6px; text-align: center; font-weight: 800; font-size: 17px;" dir="ltr">${escapeHtml(unit)}</td>
+              <td style="border: 1.8px solid #121870; padding: 10px 6px; text-align: center; font-weight: 800; font-size: 17px;" dir="ltr">${escapeHtml(price)}</td>
+              <td style="border: 1.8px solid #121870; padding: 10px 8px; text-align: center; font-weight: 900; font-size: 17px;" dir="ltr">${total > 0 ? formatMoney(total) : ''}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const stage = document.getElementById('exportStage');
+      stage.innerHTML = `
+        <div id="exportSheet" style="width: 900px; background: #ffffff; padding: 24px; font-family: 'Vazirmatn', Tahoma, sans-serif; color: #121870; direction: rtl;">
+          <div style="border: 3px solid #121870; border-radius: 14px; overflow: hidden; background: #ffffff;">
+            <div style="padding: 22px 26px 16px 26px;">
+              ${workshopHtml}
+              <div style="display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 18px;">
+                <div style="flex: 1; height: 2.5px; background: #121870;"></div>
+                <div style="font-size: 34px; font-weight: 900; color: #121870; white-space: nowrap;">${titleText}</div>
+                <div style="flex: 1; height: 2.5px; background: #121870;"></div>
+              </div>
+
+              <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;">
+                <div style="flex: 1; border-bottom: 2px solid #121870; padding-bottom: 6px; font-size: 19px; font-weight: 800;">
+                  مشتری محترم: ${escapeHtml(toPersianDigits(state.customerName || ''))}
+                </div>
+                <div style="width: 230px;">
+                  <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #121870; padding-bottom: 4px; margin-bottom: 8px; font-size: 17px; font-weight: 800;">
+                    <span>شماره فاکتور:</span>
+                    <span>${escapeHtml(toPersianDigits(state.invoiceNumber || ''))}</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #121870; padding-bottom: 4px; font-size: 17px; font-weight: 800;">
+                    <span>تاریخ:</span>
+                    <span>${escapeHtml(toPersianDigits(state.invoiceDate || ''))}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+              <thead>
+                <tr style="background: #eef0ff; font-size: 17px; font-weight: 900;">
+                  <th style="width: 8%; border: 1.8px solid #121870; padding: 12px 4px;">ردیف</th>
+                  <th style="width: 30%; border: 1.8px solid #121870; padding: 12px 6px;">نام کالا</th>
+                  <th style="width: 11%; border: 1.8px solid #121870; padding: 12px 4px;">تعداد</th>
+                  <th style="width: 12%; border: 1.8px solid #121870; padding: 12px 4px;">واحد</th>
+                  <th style="width: 18%; border: 1.8px solid #121870; padding: 12px 4px;">بهای واحد (${curr})</th>
+                  <th style="width: 21%; border: 1.8px solid #121870; padding: 12px 4px;">مبلغ کل (${curr})</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+
+            <div style="display: flex; border-top: 2px solid #121870; font-size: 20px; font-weight: 900;">
+              <div style="width: 61%; padding: 14px 20px; border-left: 2px solid #121870;">${totalLabel}</div>
+              <div style="width: 39%; padding: 14px 16px; text-align: center; background: #f7f8ff;">
+                <span dir="ltr">${formatMoney(grandTotal)}</span> (${curr})
+              </div>
+            </div>
+
+            <div style="border-top: 2px solid #121870; padding: 13px 20px; font-size: 17px; font-weight: 800; line-height: 1.7;">
+              مبلغ به حروف: ${grandTotal > 0 ? `${numberToPersianWords(grandTotal)} ${curr}` : ''}
+            </div>
+
+            <div style="border-top: 2px solid #121870; padding: 12px 20px; min-height: 82px; font-size: 16px; font-weight: 700; white-space: pre-wrap;">
+              <div style="font-weight: 900; margin-bottom: 4px;">توضیحات:</div>
+              <div>${escapeHtml(toPersianDigits(state.notes || ''))}</div>
+            </div>
+
+            <div style="border-top: 2px solid #121870; display: flex; text-align: center; padding: 18px 20px 84px 20px; font-size: 18px; font-weight: 900;">
+              <div style="flex: 1;">مهر و امضای خریدار</div>
+              <div style="flex: 1;">مهر و امضای فروشنده</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      try {
+        showToast('در حال ساخت عکس باکیفیت...');
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const sheetEl = document.getElementById('exportSheet');
+        const canvas = await html2canvas(sheetEl, {
+          scale: 2,
+          backgroundColor: '#ffffff',
+          useCORS: true,
+        });
+
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
+        const safeNum = toEnglishDigits(state.invoiceNumber || '1').replace(/[^a-zA-Z0-9_-]/g, '') || 'invoice';
+        const safeDate = toEnglishDigits(state.invoiceDate || '').replace(/[^0-9]/g, '-');
+        const filename = safeDate ? `factor-${safeNum}-${safeDate}.png` : `factor-${safeNum}.png`;
+
+        state.lastExportDataUrl = dataUrl;
+        state.lastExportFilename = filename;
+
+        document.getElementById('exportPreviewImg').src = dataUrl;
+        openModal('exportModal');
+      } catch (err) {
+        showToast('خطا در تولید عکس فاکتور');
+      }
+    }
+
+    function downloadExportedImage() {
+      if (!state.lastExportDataUrl) return;
+      const a = document.createElement('a');
+      a.href = state.lastExportDataUrl;
+      a.download = state.lastExportFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('عکس فاکتور در گالری/دانلودها ذخیره شد');
+    }
+
+    async function shareExportedImage() {
+      if (!state.lastExportDataUrl) return;
+      try {
+        const res = await fetch(state.lastExportDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], state.lastExportFilename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `فاکتور ${state.invoiceNumber}`,
+          });
+          return;
+        }
+      } catch (e) {}
+      downloadExportedImage();
+    }
+
+    // =========================================================================
+    // شروع فاکتور جدید و همگام‌سازی ورودی‌ها
+    // =========================================================================
+    function syncHeaderInputs() {
+      document.getElementById('invoiceNumberInput').value = state.invoiceNumber;
+      document.getElementById('invoiceDateInput').value = state.invoiceDate;
+      document.getElementById('customerNameInput').value = state.customerName;
+      document.getElementById('notesInput').value = state.notes;
+    }
+
+    function startNewInvoice(silent = false) {
+      state.currentId = null;
+      state.activeRowId = null;
+      state.invoiceNumber = getNextInvoiceNumber();
+      state.invoiceDate = getTodayJalali();
+      state.customerName = '';
+      state.notes = '';
+      state.basePrice = '';
+      document.getElementById('basePriceInput').value = '';
+      state.rows = [];
+      for (let i = 0; i < INITIAL_ROW_COUNT; i++) {
+        state.rows.push(createEmptyRow('tircheh'));
+      }
+
+      syncHeaderInputs();
+      updateTypeAndCurrencyUI();
+      renderTable();
+      if (!silent) showToast('فاکتور جدید با تاریخ امروز آماده است');
+    }
+
+    function updateSettingsCurrencyButtons() {
+      const btnRial = document.getElementById('setCurrRial');
+      const btnToman = document.getElementById('setCurrToman');
+      if (tempSettingsCurrency === 'rial') {
+        btnRial.className = 'py-2 rounded-xl border text-sm font-extrabold bg-[#121870] text-white border-[#121870] transition';
+        btnToman.className = 'py-2 rounded-xl border text-sm font-extrabold bg-white text-[#121870] border-slate-300 transition';
+      } else {
+        btnToman.className = 'py-2 rounded-xl border text-sm font-extrabold bg-[#121870] text-white border-[#121870] transition';
+        btnRial.className = 'py-2 rounded-xl border text-sm font-extrabold bg-white text-[#121870] border-slate-300 transition';
+      }
+    }
+
+    // =========================================================================
+    // اتصال رویدادهای صفحه
+    // =========================================================================
+    function bindGlobalEvents() {
+      // سربرگ فاکتور
+      document.getElementById('invoiceNumberInput').addEventListener('input', (e) => {
+        state.invoiceNumber = toPersianDigits(e.target.value);
+        e.target.value = state.invoiceNumber;
+      });
+      document.getElementById('invoiceDateInput').addEventListener('input', (e) => {
+        state.invoiceDate = e.target.value;
+      });
+      document.getElementById('btnResetTodayDate').addEventListener('click', () => {
+        state.invoiceDate = getTodayJalali();
+        document.getElementById('invoiceDateInput').value = state.invoiceDate;
+        showToast('تاریخ روی امروز تنظیم شد');
+      });
+      document.getElementById('customerNameInput').addEventListener('input', (e) => {
+        state.customerName = e.target.value;
+      });
+      document.getElementById('notesInput').addEventListener('input', (e) => {
+        state.notes = e.target.value;
+      });
+
+      // نوار بالا
+      document.getElementById('btnToggleType').addEventListener('click', () => {
+        state.invoiceType = state.invoiceType === 'sale' ? 'presale' : 'sale';
+        updateTypeAndCurrencyUI();
+      });
+      document.getElementById('btnNewInvoice').addEventListener('click', () => startNewInvoice(false));
+
+      // قیمت پایه و دکمه‌های کمکی
+      const basePriceInput = document.getElementById('basePriceInput');
+      basePriceInput.addEventListener('input', (e) => {
+        state.basePrice = formatPriceInput(e.target.value);
+        basePriceInput.value = state.basePrice;
+      });
+      document.getElementById('btnApplyBasePrice').addEventListener('click', () => {
+        if (!state.basePrice) {
+          showToast('ابتدا قیمت پایه را وارد کنید');
+          return;
+        }
+        let changed = 0;
+        state.rows.forEach((row) => {
+          if (row.mode === 'tircheh' && (row.meter || row.cm || row.qty)) {
+            row.price = state.basePrice;
+            changed++;
+          }
+        });
+        renderTable();
+        showToast(changed > 0 ? `قیمت پایه روی ${toPersianDigits(changed)} ردیف اعمال شد` : 'قیمت پایه ذخیره شد');
+      });
+
+      document.getElementById('btnAddThreeZeros').addEventListener('click', () => {
+        let targetRow = state.rows.find((r) => r.id === state.activeRowId);
+        if (!targetRow) {
+          targetRow = [...state.rows].reverse().find((r) => r.price);
+        }
+        if (!targetRow || !targetRow.price) {
+          if (state.basePrice) {
+            state.basePrice = formatPriceInput(toEnglishDigits(state.basePrice).replace(/[^0-9]/g, '') + '000');
+            basePriceInput.value = state.basePrice;
+            showToast('سه صفر به قیمت پایه اضافه شد');
+          } else {
+            showToast('ابتدا یک عدد در فیلد قیمت بنویسید');
+          }
+          return;
+        }
+        const digits = toEnglishDigits(targetRow.price).replace(/[^0-9]/g, '');
+        targetRow.price = formatPriceInput(digits + '000');
+        renderTable();
+      });
+
+      document.getElementById('btnCopyPrevPrice').addEventListener('click', () => {
+        const idx = state.rows.findIndex((r) => r.id === state.activeRowId);
+        if (idx <= 0) {
+          showToast('ابتدا روی ردیف دوم به بعد کلیک کنید');
+          return;
+        }
+        const prevPrice = state.rows[idx - 1].price;
+        if (!prevPrice) {
+          showToast('ردیف بالا قیمتی ندارد');
+          return;
+        }
+        state.rows[idx].price = prevPrice;
+        renderTable();
+      });
+
+      const addServiceRow = (name) => {
+        let emptyIdx = state.rows.findIndex((r) => !isRowFilled(r));
+        if (emptyIdx === -1) {
+          state.rows.push(createEmptyRow('custom'));
+          emptyIdx = state.rows.length - 1;
+        }
+        const row = state.rows[emptyIdx];
+        row.mode = 'custom';
+        row.customName = name;
+        row.qty = '۱';
+        row.unit = '۱';
+        ensureTrailingEmptyRow(emptyIdx);
+        renderTable();
+        const tr = document.querySelector(`tr[data-row-id="${row.id}"]`);
+        if (tr) {
+          const pInput = tr.querySelector('.input-price');
+          if (pInput) pInput.focus();
+        }
+      };
+
+      document.getElementById('btnAddTransport').addEventListener('click', () => addServiceRow('هزینه حمل'));
+      document.getElementById('btnAddLoading').addEventListener('click', () => addServiceRow('بارگیری و تخلیه'));
+
+      // خروجی عکس
+      document.getElementById('btnSaveAndExport').addEventListener('click', generateAndShowExport);
+      document.getElementById('btnCloseExportModal').addEventListener('click', () => closeModal('exportModal'));
+      document.getElementById('btnDownloadImage').addEventListener('click', downloadExportedImage);
+      document.getElementById('btnShareImage').addEventListener('click', shareExportedImage);
+
+      // بایگانی
+      document.getElementById('btnOpenArchive').addEventListener('click', () => {
+        document.getElementById('archiveSearchInput').value = '';
+        renderArchiveList('');
+        openModal('archiveModal');
+      });
+      document.getElementById('archiveSearchInput').addEventListener('input', (e) => {
+        renderArchiveList(e.target.value);
+      });
+      document.getElementById('btnCloseArchiveModal').addEventListener('click', () => closeModal('archiveModal'));
+
+      // تنظیمات
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        document.getElementById('setWorkshopName').value = state.settings.workshopName || '';
+        document.getElementById('setWorkshopPhone').value = state.settings.workshopPhone || '';
+        document.getElementById('setWorkshopAddress').value = state.settings.workshopAddress || '';
+        document.getElementById('setAutoNumber').checked = state.settings.autoNumber;
+        document.getElementById('setNextNumber').value = getNextInvoiceNumber();
+        tempSettingsCurrency = state.settings.currency;
+        updateSettingsCurrencyButtons();
+        openModal('settingsModal');
+      });
+      document.getElementById('setCurrRial').addEventListener('click', () => {
+        tempSettingsCurrency = 'rial';
+        updateSettingsCurrencyButtons();
+      });
+      document.getElementById('setCurrToman').addEventListener('click', () => {
+        tempSettingsCurrency = 'toman';
+        updateSettingsCurrencyButtons();
+      });
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        state.settings.workshopName = document.getElementById('setWorkshopName').value.trim();
+        state.settings.workshopPhone = document.getElementById('setWorkshopPhone').value.trim();
+        state.settings.workshopAddress = document.getElementById('setWorkshopAddress').value.trim();
+        state.settings.autoNumber = document.getElementById('setAutoNumber').checked;
+        state.settings.currency = tempSettingsCurrency;
+
+        const nextNumVal = parseInt(toEnglishDigits(document.getElementById('setNextNumber').value), 10);
+        if (Number.isFinite(nextNumVal) && nextNumVal >= 1) {
+          try {
+            localStorage.setItem(STORAGE_KEYS.LAST_NUMBER, String(nextNumVal - 1));
+          } catch (e) {}
+          if (!state.currentId) {
+            state.invoiceNumber = toPersianDigits(nextNumVal);
+            document.getElementById('invoiceNumberInput').value = state.invoiceNumber;
+          }
+        }
+
+        saveSettings();
+        closeModal('settingsModal');
+        showToast('تنظیمات ذخیره شد');
+      });
+      document.getElementById('btnCloseSettingsModal').addEventListener('click', () => closeModal('settingsModal'));
+    }
+
+    // راه‌اندازی اولیه برنامه
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+      updateArchiveBadge();
+      bindGlobalEvents();
+      startNewInvoice(true);
+    });
+  </script>
+</body>
+</html>
+```
